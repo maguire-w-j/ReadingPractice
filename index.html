@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#16a34a" />
+  <title>Reading Practice</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img src="./icons/icon-192.png" alt="" class="logo" />
+      <div>
+        <div class="title">Reading Practice</div>
+        <div class="subtitle">Tap “Got it right” after she reads the sentence.</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="btnStats" class="btn btn-ghost" type="button" aria-expanded="false">Stats</button>
+      <button id="btnReset" class="btn btn-ghost" type="button">Reset</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <div id="sentence" class="sentence" aria-live="polite">Loading…</div>
+
+      <div class="meta">
+        <div>Seen: <strong id="seenCount">0</strong></div>
+        <div>Correct: <strong id="correctCount">0</strong></div>
+      </div>
+
+      <div class="buttons">
+        <button id="btnRight" class="btn btn-green" type="button">Got it right</button>
+        <button id="btnNext" class="btn btn-grey" type="button">Next</button>
+      </div>
+
+      <div class="today">
+        <div class="today-row">
+          <span>Today shown:</span>
+          <strong id="todayShown">0</strong>
+        </div>
+        <div class="today-row">
+          <span>Today correct:</span>
+          <strong id="todayCorrect">0</strong>
+        </div>
+      </div>
+    </section>
+
+    <section id="statsPanel" class="card stats hidden" aria-hidden="true">
+      <div class="stats-head">
+        <h2>Progress</h2>
+        <div class="small">Tip: you can keep this open while practicing.</div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="statbox">
+          <div class="statlabel">All-time shown</div>
+          <div class="statvalue" id="allTimeShown">0</div>
+        </div>
+        <div class="statbox">
+          <div class="statlabel">All-time correct</div>
+          <div class="statvalue" id="allTimeCorrect">0</div>
+        </div>
+        <div class="statbox">
+          <div class="statlabel">Unique sentences</div>
+          <div class="statvalue" id="uniqueCount">0</div>
+        </div>
+        <div class="statbox">
+          <div class="statlabel">Least seen</div>
+          <div class="statvalue" id="leastSeen">0</div>
+        </div>
+      </div>
+
+      <details class="details">
+        <summary>Per-sentence counts</summary>
+        <div class="tablewrap">
+          <table class="table" id="sentenceTable">
+            <thead>
+              <tr>
+                <th>Sentence</th>
+                <th class="num">Seen</th>
+                <th class="num">Correct</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </details>
+
+      <details class="details">
+        <summary>Daily totals (last 14 days)</summary>
+        <div class="tablewrap">
+          <table class="table" id="dailyTable">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th class="num">Shown</th>
+                <th class="num">Correct</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <p class="footnote">
+      Works offline after first load. Best installed from Chrome/Edge (desktop) or Android.
+      iPhone/iPad: Safari → Share → “Add to Home Screen”.
+    </p>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>

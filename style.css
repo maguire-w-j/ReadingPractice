@@ -1,0 +1,175 @@
+:root{
+  --bg:#0b1220;
+  --card:#0f1a2b;
+  --text:#e6edf7;
+  --muted:#9fb3c8;
+  --border:#203247;
+  --green:#16a34a;
+  --green2:#22c55e;
+  --grey:#334155;
+  --grey2:#475569;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: radial-gradient(1200px 600px at 20% 0%, #12203a 0%, var(--bg) 60%);
+  color:var(--text);
+}
+
+.top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:14px 16px;
+  border-bottom:1px solid var(--border);
+  background: rgba(11,18,32,0.8);
+  backdrop-filter: blur(8px);
+  position: sticky;
+  top: 0;
+}
+
+.brand{display:flex; align-items:center; gap:12px;}
+.logo{width:44px; height:44px; border-radius:12px; border:1px solid var(--border);}
+.title{font-weight:700; font-size:16px;}
+.subtitle{font-size:12px; color:var(--muted); margin-top:2px;}
+.top-actions{display:flex; gap:10px; flex-wrap:wrap;}
+
+.wrap{max-width: 860px; margin: 20px auto; padding: 0 16px 32px;}
+.card{
+  background: rgba(15,26,43,0.95);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 14px 30px rgba(0,0,0,0.25);
+}
+
+.sentence{
+  font-size: clamp(28px, 4.6vw, 44px);
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  text-align:center;
+  padding: 22px 10px;
+  user-select:none;
+}
+
+.meta{
+  display:flex;
+  justify-content: center;
+  gap: 22px;
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+
+.buttons{
+  display:flex;
+  justify-content:center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.btn{
+  border:1px solid transparent;
+  border-radius: 14px;
+  padding: 14px 16px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor:pointer;
+  user-select:none;
+  min-width: 150px;
+}
+
+.btn:active{ transform: translateY(1px); }
+
+.btn-green{
+  background: linear-gradient(180deg, var(--green2), var(--green));
+  color: #07110a;
+  box-shadow: 0 10px 22px rgba(34,197,94,0.22);
+}
+.btn-green:hover{ filter: brightness(1.03); }
+
+.btn-grey{
+  background: linear-gradient(180deg, var(--grey2), var(--grey));
+  color: var(--text);
+  border-color: #1f2a3a;
+}
+
+.btn-ghost{
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border);
+  min-width: auto;
+  padding: 10px 12px;
+  font-size: 14px;
+}
+.btn-ghost:hover{ background: rgba(255,255,255,0.05); }
+
+.today{
+  border-top: 1px dashed var(--border);
+  padding-top: 12px;
+  display:grid;
+  gap: 6px;
+  max-width: 340px;
+  margin: 0 auto;
+  color: var(--muted);
+}
+
+.today-row{display:flex; justify-content:space-between;}
+.today strong{color: var(--text);}
+
+.hidden{display:none;}
+
+.stats{
+  margin-top: 14px;
+}
+.stats-head{display:flex; align-items:baseline; justify-content:space-between; gap:12px;}
+.stats h2{margin:0; font-size: 18px;}
+.small{color:var(--muted); font-size: 12px;}
+
+.stats-grid{
+  margin-top: 12px;
+  display:grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 10px;
+}
+@media (min-width: 720px){
+  .stats-grid{ grid-template-columns: repeat(4, minmax(0,1fr)); }
+}
+
+.statbox{
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+  background: rgba(255,255,255,0.03);
+}
+.statlabel{color:var(--muted); font-size: 12px;}
+.statvalue{font-size: 22px; font-weight: 800; margin-top: 4px;}
+
+.details{margin-top: 12px;}
+.details summary{cursor:pointer; font-weight: 700;}
+.tablewrap{overflow:auto; margin-top: 10px; border:1px solid var(--border); border-radius: 12px;}
+.table{
+  width:100%;
+  border-collapse:collapse;
+  font-size: 14px;
+}
+.table th, .table td{
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(32,50,71,0.6);
+  vertical-align:top;
+}
+.table th{color:var(--muted); text-align:left; position: sticky; top: 0; background: rgba(15,26,43,0.98);}
+.table tr:last-child td{border-bottom:none;}
+.table .num{text-align:right; white-space:nowrap;}
+
+.footnote{
+  color: var(--muted);
+  font-size: 12px;
+  margin: 12px 6px 0;
+  line-height: 1.35;
+}
